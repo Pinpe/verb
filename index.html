@@ -3,74 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>动词变换练习</title>
+<title>动词变换练习 · N3版</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 :root {
-  --bg: #fafafa;
-  --text: #222;
-  --text-soft: #666;
-  --accent: #555;
-  --good: #2d9c52;
-  --bad: #d64545;
-  --border: #ddd;
-  --dot: #ccc;
+  --bg: #fafafa; --text: #222; --text-soft: #666; --accent: #555;
+  --good: #2d9c52; --bad: #d64545; --border: #ddd; --dot: #ccc;
 }
-
 body {
   font-family: -apple-system, 'Noto Sans CJK SC', 'Hiragino Sans GB', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--bg); color: var(--text); min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
 }
-
-main {
-  width: 460px;
-  max-width: 95vw;
-  padding: 40px 28px;
-}
-
-/* === 开始画面 === */
+main { width: 520px; max-width: 95vw; padding: 40px 28px; }
 h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
-.sub { font-size: 13px; color: var(--text-soft); margin-bottom: 28px; }
-.form-tags { margin-bottom: 24px; display: flex; gap: 6px; flex-wrap: wrap; }
+.sub { font-size: 13px; color: var(--text-soft); margin-bottom: 22px; }
+.form-tags { margin-bottom: 20px; display: flex; gap: 6px; flex-wrap: wrap; }
 .form-tags span {
   font-size: 12px; padding: 3px 10px; border-radius: 4px;
-  border: 1px solid var(--border); color: var(--text-soft);
+  border: 1px solid var(--border); color: var(--text-soft); background: white;
 }
-.start-btns { display: flex; gap: 10px; align-items: center; }
+.opt-label { font-size: 13px; color: var(--text-soft); margin: 14px 0 7px; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button {
+  font-family: inherit; font-size: 14px; padding: 7px 14px; border-radius: 6px;
+  border: 1px solid var(--border); background: white; color: var(--text); cursor: pointer;
+}
+.seg button.on { background: var(--text); color: white; border-color: var(--text); }
+.start-btns { display: flex; gap: 10px; align-items: center; margin-top: 24px; flex-wrap: wrap; }
 .btn {
   font-size: 15px; padding: 10px 36px; border: 1px solid var(--text);
-  background: var(--text); color: white; border-radius: 6px; cursor: pointer;
-  font-family: inherit;
+  background: var(--text); color: white; border-radius: 6px; cursor: pointer; font-family: inherit;
 }
 .btn:hover { opacity: 0.85; }
-.btn-ghost {
-  background: none; color: var(--text);
-  border: 1px solid var(--border);
-}
+.btn-ghost { background: none; color: var(--text); border: 1px solid var(--border); }
 .btn-ghost:hover { background: #f0f0f0; }
 .btn-help {
-  background: none; color: var(--text-soft);
-  border: 1px solid var(--border); font-size: 14px;
-  padding: 10px 20px; border-radius: 6px; cursor: pointer;
-  font-family: inherit;
+  background: none; color: var(--text-soft); border: 1px solid var(--border);
+  font-size: 14px; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-family: inherit;
 }
 .btn-help:hover { background: #f0f0f0; color: var(--text); }
-
-/* === 帮助弹窗 === */
+.stats-note { font-size: 12px; color: var(--text-soft); margin-top: 16px; line-height: 1.7; }
+.stats-note button { background:none; border:none; color:var(--text-soft); text-decoration:underline; cursor:pointer; font-family:inherit; font-size:12px; padding:0; }
 .modal-overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.35);
-  display: flex; align-items: center; justify-content: center;
-  z-index: 100; padding: 20px;
+  position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 100;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
 }
 .modal-card {
   background: white; border-radius: 12px; padding: 32px 28px 24px;
-  max-width: 520px; width: 100%; max-height: 85vh; overflow-y: auto;
+  max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto;
   box-shadow: 0 8px 40px rgba(0,0,0,0.15);
 }
 .modal-card h2 { font-size: 18px; margin-bottom: 20px; }
@@ -78,109 +59,74 @@ h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
   font-size: 14px; font-weight: 600; margin: 18px 0 8px;
   padding-bottom: 4px; border-bottom: 1px solid var(--border);
 }
-.modal-card table {
-  width: 100%; font-size: 13px; border-collapse: collapse; margin-bottom: 6px;
-}
-.modal-card td {
-  padding: 3px 8px; vertical-align: top; line-height: 1.7;
-}
-.modal-card td:first-child { color: var(--text-soft); white-space: nowrap; width: 90px; }
-.modal-card td:last-child  { color: var(--text); }
-.modal-card .note {
-  font-size: 12px; color: var(--text-soft); margin-top: 2px; line-height: 1.6;
-}
+.modal-card table { width: 100%; font-size: 13px; border-collapse: collapse; margin-bottom: 6px; }
+.modal-card td { padding: 3px 8px; vertical-align: top; line-height: 1.7; }
+.modal-card td:first-child { color: var(--text-soft); white-space: nowrap; width: 104px; }
+.modal-card .note { font-size: 12px; color: var(--text-soft); margin-top: 2px; line-height: 1.6; }
 .modal-close {
   float: right; background: none; border: none; font-size: 22px;
   cursor: pointer; color: var(--text-soft); line-height: 1; padding: 0 4px;
 }
 .modal-close:hover { color: var(--text); }
-
-/* === 游戏画面 === */
 .status-line {
   display: flex; justify-content: space-between; align-items: center;
   font-size: 13px; color: var(--text-soft); margin-bottom: 8px;
 }
-.dots {
-  display: flex; gap: 6px; margin-bottom: 28px;
-}
+.dots { display: flex; gap: 6px; margin-bottom: 28px; }
 .dot {
-  width: 18px; height: 18px; border-radius: 50%;
-  border: 2px solid var(--dot); background: white;
-  font-size: 10px; display: flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--dot);
+  background: white; font-size: 10px; display: flex; align-items: center; justify-content: center;
   transition: all 0.2s;
 }
-.dot.now  { border-color: var(--accent); border-width: 3px; }
-.dot.ok   { border-color: var(--good); background: #e6f4ea; color: var(--good); }
+.dot.now { border-color: var(--accent); border-width: 3px; }
+.dot.ok { border-color: var(--good); background: #e6f4ea; color: var(--good); }
 .dot.fail { border-color: var(--bad); background: #fde8e8; color: var(--bad); }
-
-.task-big {
-  font-size: 18px; color: var(--text-soft); margin-bottom: 4px;
-  letter-spacing: 0.5px;
-}
-.task-big .arrow { margin: 0 6px; color: var(--text-soft); }
-
-.verb-huge {
-  font-size: 38px; font-weight: 600; letter-spacing: 1px; margin-bottom: 24px;
-}
-.verb-huge rt {
-  font-size: 15px; font-weight: 400; color: var(--text-soft);
-}
-
-/* 选择题 2x2 */
-.choices {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 14px;
-}
+.task-big { font-size: 18px; color: var(--text-soft); margin-bottom: 4px; letter-spacing: 0.5px; }
+.task-big .arrow { margin: 0 6px; }
+.verb-huge { font-size: 38px; font-weight: 600; letter-spacing: 1px; margin-bottom: 6px; }
+.verb-huge rt { font-size: 15px; font-weight: 400; color: var(--text-soft); }
+.verb-meta { font-size: 13px; color: var(--text-soft); margin-bottom: 22px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 .choice-btn {
-  font-size: 20px; padding: 16px 10px;
-  border: 2px solid var(--border); border-radius: 8px;
-  background: white; cursor: pointer; font-family: inherit;
-  transition: all 0.15s; text-align: center;
+  font-size: 19px; padding: 16px 10px; border: 2px solid var(--border); border-radius: 8px;
+  background: white; cursor: pointer; font-family: inherit; transition: all 0.15s; text-align: center;
+  word-break: break-all;
 }
 .choice-btn:hover:not(:disabled) { background: #f5f5f5; border-color: #bbb; }
 .choice-btn.correct { background: #e6f4ea; border-color: var(--good); color: var(--good); }
-.choice-btn.wrong   { background: #fde8e8; border-color: var(--bad); color: var(--bad); }
-.choice-btn.reveal  { border-color: var(--good); background: #f6fdf7; border-style: dashed; }
+.choice-btn.wrong { background: #fde8e8; border-color: var(--bad); color: var(--bad); }
+.choice-btn.reveal { border-color: var(--good); background: #f6fdf7; border-style: dashed; }
 .choice-btn:disabled { pointer-events: none; }
-
-/* 输入题 */
-.input-row {
-  display: flex; gap: 8px; margin-bottom: 14px;
-}
+.input-row { display: flex; gap: 8px; margin-bottom: 14px; }
 .input-row input {
-  flex: 1; font-size: 18px; padding: 10px 14px;
+  flex: 1; min-width: 0; font-size: 18px; padding: 10px 14px;
   border: 2px solid var(--border); border-radius: 6px; outline: none;
-  font-family: inherit; text-align: center;
+  font-family: inherit; text-align: center; background: white;
 }
 .input-row input:focus { border-color: var(--accent); }
 .input-row input.shake { animation: sh 0.4s; border-color: var(--bad); }
-.input-row input.glow  { border-color: var(--good); background: #f6fdf7; }
-@keyframes sh {
-  0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}
-}
+.input-row input.glow { border-color: var(--good); background: #f6fdf7; }
+@keyframes sh { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 .input-row button {
-  font-size: 15px; padding: 10px 20px;
-  border: 2px solid var(--accent); background: var(--accent);
-  color: white; border-radius: 6px; cursor: pointer; font-family: inherit;
+  font-size: 15px; padding: 10px 20px; border: 2px solid var(--accent);
+  background: var(--accent); color: white; border-radius: 6px; cursor: pointer; font-family: inherit;
 }
 .input-row button:hover { opacity: 0.85; }
-
-.fb { font-size: 14px; min-height: 22px; margin-bottom: 14px; }
-.fb.ok  { color: var(--good); }
+.fb { font-size: 14px; min-height: 22px; margin-bottom: 14px; line-height: 1.6; }
+.fb.ok { color: var(--good); }
 .fb.err { color: var(--bad); }
-
-/* === 结束画面 === */
 .end-stats { margin: 20px 0; font-size: 14px; line-height: 2; }
 .end-stats span { font-weight: 600; }
-
+.wrong-title { font-size: 15px; font-weight: 600; margin: 18px 0 8px; }
+.wrong-list { font-size: 13px; line-height: 1.8; color: var(--text); }
+.wrong-list li { margin-left: 18px; margin-bottom: 4px; }
+.wrong-list .your { color: var(--bad); }
+.wrong-list .right { color: var(--good); font-weight: 600; }
 .hidden { display: none !important; }
-
 @media (max-width: 440px) {
   main { padding: 24px 16px; }
   .verb-huge { font-size: 30px; }
-  .choice-btn { font-size: 17px; padding: 13px 8px; }
+  .choice-btn { font-size: 16px; padding: 13px 8px; }
   .modal-card { padding: 24px 18px 18px; }
 }
 </style>
@@ -188,432 +134,499 @@ h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
 <body>
 <main>
 
-<!-- ===== 开始画面 ===== -->
 <div id="screenStart">
   <h1>动词变换练习</h1>
-  <p class="sub">Claude Code · MIT · 第一版</p>
+  <p class="sub">N3版 · 292个动词 · 规则自动生成变形</p>
   <div class="form-tags">
-    <span>原形</span><span>ます形</span><span>て形</span><span>ない形</span><span>た形</span>
+    <span>辞书形</span><span>ます形</span><span>て形</span><span>ない形</span><span>た形</span>
+    <span>可能形</span><span>受身形</span><span>使役形</span><span>使役受身形</span>
+    <span>意向形</span><span>命令形</span><span>禁止形</span><span>ば形</span><span>たら形</span>
+    <span>たい形</span><span>すぎる形</span>
   </div>
+
+  <div class="opt-label">模式</div>
+  <div class="seg" id="segMode">
+    <button data-v="choice">选择题</button>
+    <button data-v="input">盲写</button>
+    <button data-v="mixed" class="on">混合</button>
+  </div>
+
+  <div class="opt-label">等级</div>
+  <div class="seg" id="segLevel">
+    <button data-v="N5">N5</button>
+    <button data-v="N4">N4</button>
+    <button data-v="N3">N3</button>
+    <button data-v="ALL" class="on">全部</button>
+  </div>
+
+  <div class="opt-label">变形范围</div>
+  <div class="seg" id="segForms">
+    <button data-v="basic">基础</button>
+    <button data-v="advanced">进阶</button>
+    <button data-v="all" class="on">全部</button>
+  </div>
+
   <div class="start-btns">
     <button class="btn" onclick="startGame()">开始</button>
     <button class="btn-help" onclick="openHelp()">帮助 ▸ 变形规则</button>
   </div>
+  <p class="stats-note" id="statsNote"></p>
 </div>
 
-<!-- ===== 帮助弹窗 ===== -->
 <div id="modalHelp" class="modal-overlay hidden" onclick="closeHelp(event)">
   <div class="modal-card" onclick="event.stopPropagation()">
     <button class="modal-close" onclick="closeHelp()">&times;</button>
     <h2>动词变形规则</h2>
 
-    <h3>五段动词（一类 · godan）</h3>
+    <h3>一类动词</h3>
     <table>
-      <tr><td>判定</td><td>词尾在 う・く・ぐ・す・つ・ぬ・ぶ・む・る（非 いる/える）</td></tr>
-      <tr><td>て形</td><td>く→いて　ぐ→いで　う/つ/る→って　ぬ/ぶ/む→んで　す→して<br>※行く→行って（例外）</td></tr>
-      <tr><td>た形</td><td>同上，て→た・で→だ（いて→いた／んで→んだ …）</td></tr>
-      <tr><td>ない形</td><td>う段→あ段＋ない：<br>く→か　ぐ→が　う→わ　つ→た　る→ら<br>ぬ→な　ぶ→ば　む→ま　す→さ</td></tr>
-      <tr><td>ます形</td><td>う段→い段＋ます</td></tr>
+      <tr><td>判定</td><td>词尾在 う・く・ぐ・す・つ・ぬ・ぶ・む・る。帰る・入る・走る・知る・切る・要る虽以 いる/える 结尾，仍是一类动词。</td></tr>
+      <tr><td>ます形</td><td>う段→い段＋ます（書く→書きます）</td></tr>
+      <tr><td>ない形</td><td>う段→あ段＋ない（書く→書かない、買う→買わない）</td></tr>
+      <tr><td>て形／た形</td><td>く→いて／いた　ぐ→いで／いだ　う・つ・る→って／った<br>ぬ・ぶ・む→んで／んだ　す→して／した<br>※行く→行って／行った（例外）</td></tr>
+      <tr><td>可能形</td><td>う段→え段＋る（書く→書ける）</td></tr>
+      <tr><td>受身形</td><td>あ段＋れる（書く→書かれる）</td></tr>
+      <tr><td>使役形</td><td>あ段＋せる（書く→書かせる）</td></tr>
+      <tr><td>使役受身形</td><td>あ段＋せられる（書く→書かせられる，口语也说書かされる）</td></tr>
+      <tr><td>意向形</td><td>う段→お段＋う（書く→書こう）</td></tr>
+      <tr><td>命令形</td><td>う段→え段（書く→書け）</td></tr>
+      <tr><td>禁止形</td><td>辞书形＋な（書くな）</td></tr>
+      <tr><td>ば形</td><td>う段→え段＋ば（書く→書けば）</td></tr>
+      <tr><td>たら形</td><td>た形＋ら（書いたら）</td></tr>
+      <tr><td>たい／すぎる</td><td>ます形词干＋たい／すぎる（書きたい／書きすぎる）</td></tr>
     </table>
 
-    <h3>一段动词（二类 · ichidan）</h3>
+    <h3>二类动词</h3>
     <table>
-      <tr><td>判定</td><td>词尾 る，前假名在 い段/え段（食べる・見る・起きる…）</td></tr>
-      <tr><td>て形/た形</td><td>去る＋て／た</td></tr>
-      <tr><td>ない形</td><td>去る＋ない</td></tr>
-      <tr><td>ます形</td><td>去る＋ます</td></tr>
+      <tr><td>判定</td><td>词尾 る，前一个假名在 い段/え段（食べる・見る・起きる…）</td></tr>
+      <tr><td>ます／て／ない／た</td><td>去る＋ます／て／ない／た</td></tr>
+      <tr><td>可能／受身</td><td>去る＋られる（食べられる；可能形口语也说食べれる）</td></tr>
+      <tr><td>使役</td><td>去る＋させる（食べさせる）</td></tr>
+      <tr><td>使役受身</td><td>去る＋させられる（食べさせられる）</td></tr>
+      <tr><td>意向形</td><td>去る＋よう（食べよう）</td></tr>
+      <tr><td>命令形</td><td>去る＋ろ（食べろ）</td></tr>
+      <tr><td>禁止形</td><td>辞书形＋な（食べるな）</td></tr>
+      <tr><td>ば形</td><td>去る＋れば（食べれば）</td></tr>
+      <tr><td>たら形</td><td>た形＋ら（食べたら）</td></tr>
+      <tr><td>たい／すぎる</td><td>去る＋たい／すぎる（食べたい／食べすぎる）</td></tr>
     </table>
-    <p class="note">⚠ 帰る・要る・切る… 虽以 いる/える 结尾，但属于五段（特殊）</p>
 
-    <h3>不规则动词（三类）</h3>
+    <h3>三类动词</h3>
     <table>
-      <tr><td>する</td><td>して／した／しない／します</td></tr>
-      <tr><td>来る</td><td>来て／来た／来ない／来ます</td></tr>
-      <tr><td>〜する</td><td>同 する（勉強→勉強して…）</td></tr>
+      <tr><td>する</td><td>します・して・しない・した・できる・される・させる・させられる・しよう・しろ・するな・すれば・したら・したい・しすぎる</td></tr>
+      <tr><td>来る</td><td>来ます・来て・来ない・来た・来られる・来させる・来させられる・来よう・来い・来るな・来れば・来たら・来たい・来すぎる</td></tr>
+      <tr><td>〜する</td><td>同 する（勉強する→勉強して・勉強できる…）</td></tr>
+      <tr><td>ある</td><td>あります・あって・ない・あった・あれば・あったら。可能／受身／使役／命令等不自然，本工具不出。</td></tr>
     </table>
+    <p class="note">盲写时输入假名或汉字形式都可以，空格会被忽略。错题统计只保存在本机浏览器 localStorage，不会上传。</p>
   </div>
 </div>
 
-<!-- ===== 游戏画面 ===== -->
 <div id="screenGame" class="hidden">
   <div class="status-line">
     <span id="roundLabel">第 1/10 题</span>
     <span id="scoreLabel">0 分</span>
   </div>
   <div class="dots" id="dots"></div>
-
   <div class="task-big" id="taskBig"></div>
   <div class="verb-huge" id="verbHuge"></div>
-
+  <div class="verb-meta" id="verbMeta"></div>
   <div class="choices" id="choices"></div>
-
   <div class="input-row hidden" id="inputArea">
-    <input type="text" id="answerInput" placeholder="输入答案"
+    <input type="text" id="answerInput" placeholder="输入假名或汉字形式"
            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
     <button id="btnSubmit" onclick="checkAnswer()">检查</button>
   </div>
-
   <div class="fb" id="feedback"></div>
-
   <button class="btn btn-ghost hidden" id="btnNext" onclick="nextQuestion()">下一题</button>
 </div>
 
-<!-- ===== 结束画面 ===== -->
 <div id="screenFinish" class="hidden">
   <h1>完成</h1>
   <div class="end-stats">
     得分 <span id="resultScore">0</span><br>
-    一次过关 <span id="resultFirstTry">0</span> 题<br>
+    一次答对 <span id="resultFirstTry">0</span> 题<br>
     错题复习 <span id="resultRetry">0</span> 轮
   </div>
-  <button class="btn" onclick="startGame()" style="margin-top:16px;">再来一局</button>
+  <div id="wrongBox"></div>
+  <div class="start-btns">
+    <button class="btn" onclick="startGame()">再来一局</button>
+    <button class="btn-help" onclick="backToStart()">返回设置</button>
+  </div>
 </div>
 
 </main>
 
 <script>
-// ===== verbRuby: kanji + per-form kana → ruby HTML =====
-function verbRuby(v, form) {
-  const text = v[form];
-  const k = v.kanji;
-  if (!k) return text;
-  const y = v.kana[form];
-  const i = text.indexOf(k);
-  if (i === -1) return text;
-  return text.slice(0, i) + `<ruby>${k}<rt>${y}</rt></ruby>` + text.slice(i + k.length);
+// ===== 数据层：辞书形 / 读音 / 类别 / 等级 / 中文意思 / 跳过标记 =====
+// 跳过标记：P=可能 V=受身 C=使役系 I=命令/禁止 W=意志 T=たい
+const RAW_VERBS = [["会う", "あう", "godan", "N5", "见面", ""], ["遊ぶ", "あそぶ", "godan", "N5", "玩", ""], ["歩く", "あるく", "godan", "N5", "走路", ""], ["言う", "いう", "godan", "N5", "说", ""], ["行く", "いく", "godan", "N5", "去", ""], ["歌う", "うたう", "godan", "N5", "唱歌", ""], ["泳ぐ", "およぐ", "godan", "N5", "游泳", ""], ["買う", "かう", "godan", "N5", "买", ""], ["帰る", "かえる", "godan", "N5", "回去", ""], ["書く", "かく", "godan", "N5", "写", ""], ["聞く", "きく", "godan", "N5", "听；问", ""], ["切る", "きる", "godan", "N5", "切", ""], ["知る", "しる", "godan", "N5", "知道", "P"], ["吸う", "すう", "godan", "N5", "吸", ""], ["住む", "すむ", "godan", "N5", "居住", ""], ["座る", "すわる", "godan", "N5", "坐", ""], ["立つ", "たつ", "godan", "N5", "站", ""], ["使う", "つかう", "godan", "N5", "使用", ""], ["作る", "つくる", "godan", "N5", "制作", ""], ["手伝う", "てつだう", "godan", "N5", "帮忙", ""], ["飛ぶ", "とぶ", "godan", "N5", "飞", ""], ["飲む", "のむ", "godan", "N5", "喝", ""], ["乗る", "のる", "godan", "N5", "乘坐", ""], ["入る", "はいる", "godan", "N5", "进入", ""], ["働く", "はたらく", "godan", "N5", "工作", ""], ["話す", "はなす", "godan", "N5", "说话", ""], ["待つ", "まつ", "godan", "N5", "等待", ""], ["持つ", "もつ", "godan", "N5", "拿；拥有", ""], ["休む", "やすむ", "godan", "N5", "休息", ""], ["読む", "よむ", "godan", "N5", "读", ""], ["分かる", "わかる", "godan", "N5", "明白", "PVCI"], ["洗う", "あらう", "godan", "N5", "洗", ""], ["ある", "ある", "godan", "N5", "有；在", "PVCIW"], ["降る", "ふる", "godan", "N5", "下雨雪", "IT"], ["困る", "こまる", "godan", "N5", "为难", "IT"], ["始まる", "はじまる", "godan", "N5", "开始", "PVCIT"], ["終わる", "おわる", "godan", "N5", "结束", "PVIT"], ["かかる", "かかる", "godan", "N5", "花费；挂上", "PVCIT"], ["並ぶ", "ならぶ", "godan", "N5", "排队", ""], ["笑う", "わらう", "godan", "N5", "笑", ""], ["泣く", "なく", "godan", "N5", "哭", ""], ["死ぬ", "しぬ", "godan", "N5", "死", "IT"], ["急ぐ", "いそぐ", "godan", "N5", "赶快", ""], ["脱ぐ", "ぬぐ", "godan", "N5", "脱", ""], ["押す", "おす", "godan", "N5", "推；按", ""], ["引く", "ひく", "godan", "N5", "拉", ""], ["送る", "おくる", "godan", "N5", "寄送", ""], ["返す", "かえす", "godan", "N5", "归还", ""], ["貸す", "かす", "godan", "N5", "借出", ""], ["もらう", "もらう", "godan", "N5", "收到", ""], ["起きる", "おきる", "ichidan", "N5", "起床", ""], ["教える", "おしえる", "ichidan", "N5", "教", ""], ["覚える", "おぼえる", "ichidan", "N5", "记住", ""], ["降りる", "おりる", "ichidan", "N5", "下车", ""], ["借りる", "かりる", "ichidan", "N5", "借入", ""], ["着る", "きる", "ichidan", "N5", "穿", ""], ["閉める", "しめる", "ichidan", "N5", "关", ""], ["食べる", "たべる", "ichidan", "N5", "吃", ""], ["出る", "でる", "ichidan", "N5", "出去", ""], ["寝る", "ねる", "ichidan", "N5", "睡觉", ""], ["開ける", "あける", "ichidan", "N5", "打开", ""], ["見る", "みる", "ichidan", "N5", "看", ""], ["見せる", "みせる", "ichidan", "N5", "给人看", ""], ["忘れる", "わすれる", "ichidan", "N5", "忘记", ""], ["いる", "いる", "ichidan", "N5", "在；有生命", "PVCT"], ["できる", "できる", "ichidan", "N5", "能做", "PVCIWT"], ["答える", "こたえる", "ichidan", "N5", "回答", ""], ["並べる", "ならべる", "ichidan", "N5", "排列", ""], ["始める", "はじめる", "ichidan", "N5", "开始做", ""], ["つける", "つける", "ichidan", "N5", "打开；附上", ""], ["かける", "かける", "ichidan", "N5", "挂；打电话", ""], ["あげる", "あげる", "ichidan", "N5", "给", ""], ["くれる", "くれる", "ichidan", "N5", "给我", ""], ["する", "する", "irregular", "N5", "做", ""], ["来る", "くる", "irregular", "N5", "来", ""], ["勉強する", "べんきょうする", "irregular", "N5", "学习", ""], ["散歩する", "さんぽする", "irregular", "N5", "散步", ""], ["電話する", "でんわする", "irregular", "N5", "打电话", ""], ["買い物する", "かいものする", "irregular", "N5", "购物", ""], ["掃除する", "そうじする", "irregular", "N5", "打扫", ""], ["洗濯する", "せんたくする", "irregular", "N5", "洗衣服", ""], ["料理する", "りょうりする", "irregular", "N5", "做饭", ""], ["旅行する", "りょこうする", "irregular", "N5", "旅行", ""], ["運動する", "うんどうする", "irregular", "N5", "运动", ""], ["結婚する", "けっこんする", "irregular", "N5", "结婚", ""], ["質問する", "しつもんする", "irregular", "N5", "提问", ""], ["練習する", "れんしゅうする", "irregular", "N5", "练习", ""], ["運転する", "うんてんする", "irregular", "N5", "驾驶", ""], ["集まる", "あつまる", "godan", "N4", "聚集", "VIT"], ["謝る", "あやまる", "godan", "N4", "道歉", ""], ["選ぶ", "えらぶ", "godan", "N4", "选择", ""], ["怒る", "おこる", "godan", "N4", "生气", ""], ["思い出す", "おもいだす", "godan", "N4", "想起", ""], ["変わる", "かわる", "godan", "N4", "变化", "VIT"], ["頑張る", "がんばる", "godan", "N4", "努力", ""], ["決まる", "きまる", "godan", "N4", "决定", "PVIT"], ["探す", "さがす", "godan", "N4", "寻找", ""], ["咲く", "さく", "godan", "N4", "开花", "VIT"], ["騒ぐ", "さわぐ", "godan", "N4", "吵闹", ""], ["叱る", "しかる", "godan", "N4", "责骂", ""], ["進む", "すすむ", "godan", "N4", "前进", ""], ["滑る", "すべる", "godan", "N4", "滑", "IT"], ["頼む", "たのむ", "godan", "N4", "拜托", ""], ["捕まる", "つかまる", "godan", "N4", "被抓住", "PVIT"], ["続く", "つづく", "godan", "N4", "持续", "PIT"], ["包む", "つつむ", "godan", "N4", "包裹", ""], ["届く", "とどく", "godan", "N4", "送达", "PIT"], ["治る", "なおる", "godan", "N4", "痊愈", "VIT"], ["残る", "のこる", "godan", "N4", "剩下", "IT"], ["運ぶ", "はこぶ", "godan", "N4", "搬运", ""], ["引っ越す", "ひっこす", "godan", "N4", "搬家", ""], ["減る", "へる", "godan", "N4", "减少", "VIT"], ["守る", "まもる", "godan", "N4", "保护", ""], ["見つかる", "みつかる", "godan", "N4", "被找到", "PVCIT"], ["向かう", "むかう", "godan", "N4", "前往", ""], ["役立つ", "やくだつ", "godan", "N4", "有用", "PIT"], ["破る", "やぶる", "godan", "N4", "撕破", ""], ["喜ぶ", "よろこぶ", "godan", "N4", "高兴", ""], ["渡る", "わたる", "godan", "N4", "渡过", ""], ["渡す", "わたす", "godan", "N4", "递交", ""], ["直す", "なおす", "godan", "N4", "修理；改正", ""], ["払う", "はらう", "godan", "N4", "支付", ""], ["拾う", "ひろう", "godan", "N4", "捡起", ""], ["増やす", "ふやす", "godan", "N4", "增加", ""], ["減らす", "へらす", "godan", "N4", "减少", ""], ["戻る", "もどる", "godan", "N4", "返回", ""], ["戻す", "もどす", "godan", "N4", "放回", ""], ["焼く", "やく", "godan", "N4", "烤", ""], ["沸く", "わく", "godan", "N4", "沸腾", "PVIT"], ["沸かす", "わかす", "godan", "N4", "烧开", ""], ["乾く", "かわく", "godan", "N4", "变干", "PVIT"], ["曲がる", "まがる", "godan", "N4", "转弯", "VIT"], ["折る", "おる", "godan", "N4", "折断", ""], ["割る", "わる", "godan", "N4", "打碎", ""], ["壊す", "こわす", "godan", "N4", "弄坏", ""], ["汚す", "よごす", "godan", "N4", "弄脏", ""], ["落とす", "おとす", "godan", "N4", "使掉落", ""], ["止まる", "とまる", "godan", "N4", "停下", "IT"], ["預かる", "あずかる", "godan", "N4", "保管", ""], ["頼る", "たよる", "godan", "N4", "依靠", ""], ["救う", "すくう", "godan", "N4", "拯救", ""], ["育つ", "そだつ", "godan", "N4", "成长", "PIT"], ["合う", "あう", "godan", "N4", "合适", "IT"], ["似合う", "にあう", "godan", "N4", "适合", "IT"], ["間に合う", "まにあう", "godan", "N4", "赶上", "IT"], ["気づく", "きづく", "godan", "N4", "注意到", ""], ["驚く", "おどろく", "godan", "N4", "惊讶", ""], ["落ち着く", "おちつく", "godan", "N4", "冷静", ""], ["受ける", "うける", "ichidan", "N4", "接受", ""], ["遅れる", "おくれる", "ichidan", "N4", "迟到", ""], ["落ちる", "おちる", "ichidan", "N4", "掉落", "IT"], ["倒れる", "たおれる", "ichidan", "N4", "倒下", "IT"], ["慣れる", "なれる", "ichidan", "N4", "习惯", ""], ["増える", "ふえる", "ichidan", "N4", "增加", "IT"], ["届ける", "とどける", "ichidan", "N4", "送到", ""], ["集める", "あつめる", "ichidan", "N4", "收集", ""], ["決める", "きめる", "ichidan", "N4", "决定", ""], ["変える", "かえる", "ichidan", "N4", "改变", ""], ["続ける", "つづける", "ichidan", "N4", "继续", ""], ["逃げる", "にげる", "ichidan", "N4", "逃跑", ""], ["捨てる", "すてる", "ichidan", "N4", "扔掉", ""], ["調べる", "しらべる", "ichidan", "N4", "调查", ""], ["比べる", "くらべる", "ichidan", "N4", "比较", ""], ["迎える", "むかえる", "ichidan", "N4", "迎接", ""], ["訪ねる", "たずねる", "ichidan", "N4", "拜访", ""], ["預ける", "あずける", "ichidan", "N4", "寄存", ""], ["助ける", "たすける", "ichidan", "N4", "帮助", ""], ["育てる", "そだてる", "ichidan", "N4", "培养", ""], ["生まれる", "うまれる", "ichidan", "N4", "出生", "PVCIWT"], ["別れる", "わかれる", "ichidan", "N4", "分别；分手", ""], ["似る", "にる", "ichidan", "N4", "相似", "PI"], ["慌てる", "あわてる", "ichidan", "N4", "慌张", ""], ["止める", "とめる", "ichidan", "N4", "使停下", ""], ["曲げる", "まげる", "ichidan", "N4", "使弯曲", ""], ["折れる", "おれる", "ichidan", "N4", "折断", "IT"], ["割れる", "われる", "ichidan", "N4", "破碎", "IT"], ["壊れる", "こわれる", "ichidan", "N4", "坏掉", "IT"], ["汚れる", "よごれる", "ichidan", "N4", "变脏", "IT"], ["冷える", "ひえる", "ichidan", "N4", "变凉", "IT"], ["濡れる", "ぬれる", "ichidan", "N4", "淋湿", "IT"], ["焼ける", "やける", "ichidan", "N4", "烤好", "IT"], ["考える", "かんがえる", "ichidan", "N4", "思考", ""], ["伝える", "つたえる", "ichidan", "N4", "传达", ""], ["心配する", "しんぱいする", "irregular", "N4", "担心", ""], ["安心する", "あんしんする", "irregular", "N4", "安心", ""], ["我慢する", "がまんする", "irregular", "N4", "忍耐", ""], ["失敗する", "しっぱいする", "irregular", "N4", "失败", ""], ["成功する", "せいこうする", "irregular", "N4", "成功", ""], ["参加する", "さんかする", "irregular", "N4", "参加", ""], ["卒業する", "そつぎょうする", "irregular", "N4", "毕业", ""], ["予約する", "よやくする", "irregular", "N4", "预约", ""], ["注文する", "ちゅうもんする", "irregular", "N4", "点单", ""], ["紹介する", "しょうかいする", "irregular", "N4", "介绍", ""], ["説明する", "せつめいする", "irregular", "N4", "说明", ""], ["相談する", "そうだんする", "irregular", "N4", "商量", ""], ["連絡する", "れんらくする", "irregular", "N4", "联系", ""], ["利用する", "りようする", "irregular", "N4", "利用", ""], ["準備する", "じゅんびする", "irregular", "N4", "准备", ""], ["扱う", "あつかう", "godan", "N3", "处理", ""], ["争う", "あらそう", "godan", "N3", "争论", ""], ["表す", "あらわす", "godan", "N3", "表示", ""], ["限る", "かぎる", "godan", "N3", "限定", ""], ["囲む", "かこむ", "godan", "N3", "包围", ""], ["重なる", "かさなる", "godan", "N3", "重叠", "PVCIT"], ["叶う", "かなう", "godan", "N3", "实现", "PVCIT"], ["構う", "かまう", "godan", "N3", "在意", ""], ["通う", "かよう", "godan", "N3", "通勤；上学", ""], ["従う", "したがう", "godan", "N3", "服从", ""], ["誘う", "さそう", "godan", "N3", "邀请", ""], ["奪う", "うばう", "godan", "N3", "夺走", ""], ["狙う", "ねらう", "godan", "N3", "瞄准", ""], ["雇う", "やとう", "godan", "N3", "雇佣", ""], ["養う", "やしなう", "godan", "N3", "养育", ""], ["祝う", "いわう", "godan", "N3", "庆祝", ""], ["疑う", "うたがう", "godan", "N3", "怀疑", ""], ["願う", "ねがう", "godan", "N3", "希望", ""], ["迷う", "まよう", "godan", "N3", "迷路；犹豫", ""], ["担う", "になう", "godan", "N3", "承担", ""], ["伴う", "ともなう", "godan", "N3", "伴随", "IT"], ["逆らう", "さからう", "godan", "N3", "违抗", ""], ["描く", "えがく", "godan", "N3", "描绘", ""], ["欠く", "かく", "godan", "N3", "缺少", "IT"], ["築く", "きずく", "godan", "N3", "构筑", ""], ["効く", "きく", "godan", "N3", "有效", "PVCIT"], ["響く", "ひびく", "godan", "N3", "回响", "PIT"], ["導く", "みちびく", "godan", "N3", "引导", ""], ["招く", "まねく", "godan", "N3", "招待", ""], ["抜く", "ぬく", "godan", "N3", "拔出", ""], ["剥く", "むく", "godan", "N3", "剥", ""], ["磨く", "みがく", "godan", "N3", "擦亮", ""], ["叩く", "たたく", "godan", "N3", "敲打", ""], ["嗅ぐ", "かぐ", "godan", "N3", "闻", ""], ["稼ぐ", "かせぐ", "godan", "N3", "赚钱", ""], ["注ぐ", "そそぐ", "godan", "N3", "倒入", ""], ["防ぐ", "ふせぐ", "godan", "N3", "防止", ""], ["許す", "ゆるす", "godan", "N3", "允许", ""], ["殺す", "ころす", "godan", "N3", "杀", ""], ["犯す", "おかす", "godan", "N3", "犯", ""], ["残す", "のこす", "godan", "N3", "留下", ""], ["隠す", "かくす", "godan", "N3", "隐藏", ""], ["出す", "だす", "godan", "N3", "拿出", ""], ["勝つ", "かつ", "godan", "N3", "获胜", ""], ["打つ", "うつ", "godan", "N3", "打", ""], ["放つ", "はなつ", "godan", "N3", "释放", ""], ["保つ", "たもつ", "godan", "N3", "保持", ""], ["目立つ", "めだつ", "godan", "N3", "显眼", "PIT"], ["叫ぶ", "さけぶ", "godan", "N3", "喊叫", ""], ["学ぶ", "まなぶ", "godan", "N3", "学习", ""], ["結ぶ", "むすぶ", "godan", "N3", "系；连接", ""], ["浮かぶ", "うかぶ", "godan", "N3", "浮现", "PIT"], ["噛む", "かむ", "godan", "N3", "咬", ""], ["刻む", "きざむ", "godan", "N3", "切碎", ""], ["込む", "こむ", "godan", "N3", "拥挤", "PVCIT"], ["沈む", "しずむ", "godan", "N3", "沉没", "PIT"], ["済む", "すむ", "godan", "N3", "结束", "PIT"], ["楽しむ", "たのしむ", "godan", "N3", "享受", ""], ["悩む", "なやむ", "godan", "N3", "烦恼", ""], ["望む", "のぞむ", "godan", "N3", "希望", ""], ["含む", "ふくむ", "godan", "N3", "包含", ""], ["踏む", "ふむ", "godan", "N3", "踩", ""], ["盗む", "ぬすむ", "godan", "N3", "偷", ""], ["掴む", "つかむ", "godan", "N3", "抓住", ""], ["取り組む", "とりくむ", "godan", "N3", "致力", ""], ["走る", "はしる", "godan", "N3", "跑", ""], ["要る", "いる", "godan", "N3", "需要", "PVCIWT"], ["売る", "うる", "godan", "N3", "卖", ""], ["取る", "とる", "godan", "N3", "取", ""], ["掘る", "ほる", "godan", "N3", "挖", ""], ["探る", "さぐる", "godan", "N3", "探查", ""], ["測る", "はかる", "godan", "N3", "测量", ""], ["余る", "あまる", "godan", "N3", "剩余", "IT"], ["与える", "あたえる", "ichidan", "N3", "给予", ""], ["現れる", "あらわれる", "ichidan", "N3", "出现", "IT"], ["抱える", "かかえる", "ichidan", "N3", "抱；承担", ""], ["感じる", "かんじる", "ichidan", "N3", "感觉", ""], ["信じる", "しんじる", "ichidan", "N3", "相信", ""], ["応じる", "おうじる", "ichidan", "N3", "回应", ""], ["命じる", "めいじる", "ichidan", "N3", "命令", ""], ["閉じる", "とじる", "ichidan", "N3", "关闭", ""], ["混じる", "まじる", "ichidan", "N3", "混杂", "IT"], ["過ぎる", "すぎる", "ichidan", "N3", "超过", "IT"], ["訴える", "うったえる", "ichidan", "N3", "诉说；起诉", ""], ["抑える", "おさえる", "ichidan", "N3", "抑制", ""], ["備える", "そなえる", "ichidan", "N3", "准备", ""], ["支える", "ささえる", "ichidan", "N3", "支撑", ""], ["耐える", "たえる", "ichidan", "N3", "忍耐", ""], ["授ける", "さずける", "ichidan", "N3", "授予", ""], ["避ける", "さける", "ichidan", "N3", "避免", ""], ["向ける", "むける", "ichidan", "N3", "朝向", ""], ["生きる", "いきる", "ichidan", "N3", "活着", ""], ["足りる", "たりる", "ichidan", "N3", "足够", "PVCIW"], ["協力する", "きょうりょくする", "irregular", "N3", "合作", ""]];
+const VERB_DB = RAW_VERBS.map(a => ({
+  dict: a[0], reading: a[1], cls: a[2], level: a[3], meaning: a[4], skip: a[5] || ''
+}));
+
+const BASIC_FORMS = ['辞书形','ます形','て形','ない形','た形'];
+const ADVANCED_FORMS = ['可能形','受身形','使役形','使役受身形','意向形','命令形','禁止形','ば形','たら形','たい形','すぎる形'];
+const ALL_FORMS = [...BASIC_FORMS, ...ADVANCED_FORMS];
+const ROUND = 10;
+
+// 一类动词词尾各段映射
+const ROWS = {
+  'う': {a:'わ', i:'い', e:'え', o:'お'},
+  'く': {a:'か', i:'き', e:'け', o:'こ'},
+  'ぐ': {a:'が', i:'ぎ', e:'げ', o:'ご'},
+  'す': {a:'さ', i:'し', e:'せ', o:'そ'},
+  'つ': {a:'た', i:'ち', e:'て', o:'と'},
+  'ぬ': {a:'な', i:'に', e:'ね', o:'の'},
+  'ぶ': {a:'ば', i:'び', e:'べ', o:'ぼ'},
+  'む': {a:'ま', i:'み', e:'め', o:'も'},
+  'る': {a:'ら', i:'り', e:'れ', o:'ろ'}
+};
+const TE_END = {'く':'いて','ぐ':'いで','う':'って','つ':'って','る':'って','ぬ':'んで','ぶ':'んで','む':'んで','す':'して'};
+const TA_END = {'く':'いた','ぐ':'いだ','う':'った','つ':'った','る':'った','ぬ':'んだ','ぶ':'んだ','む':'んだ','す':'した'};
+
+function stems(v) {
+  if (v.cls === 'irregular') {
+    if (v.dict === 'する') return {kanji:'', kana:''};
+    if (v.dict === '来る') return {kanji:'来', kana:'き'};
+    return {kanji: v.dict.slice(0, -2), kana: v.reading.slice(0, -2)};
+  }
+  return {kanji: v.dict.slice(0, -1), kana: v.reading.slice(0, -1)};
 }
 
-// ===== 动词数据库 =====
-// cls: 'godan'|'ichidan'|'irregular'
-// end: 辞书形末尾假名（godan用）或 'する'/'来る'（不规则用）
-const VERB_DB = [
-  // ── 五段 ──
-  { cls:'godan',end:'く',kanji:'書',kana:{原形:'か',ます形:'か',て形:'か',ない形:'か',た形:'か'},
-    原形:'書く',ます形:'書きます',て形:'書いて',ない形:'書かない',た形:'書いた' },
-  { cls:'godan',end:'む',kanji:'読',kana:{原形:'よ',ます形:'よ',て形:'よ',ない形:'よ',た形:'よ'},
-    原形:'読む',ます形:'読みます',て形:'読んで',ない形:'読まない',た形:'読んだ' },
-  { cls:'godan',end:'う',kanji:'買',kana:{原形:'か',ます形:'か',て形:'か',ない形:'か',た形:'か'},
-    原形:'買う',ます形:'買います',て形:'買って',ない形:'買わない',た形:'買った' },
-  { cls:'godan',end:'す',kanji:'話',kana:{原形:'はな',ます形:'はな',て形:'はな',ない形:'はな',た形:'はな'},
-    原形:'話す',ます形:'話します',て形:'話して',ない形:'話さない',た形:'話した' },
-  { cls:'godan',end:'つ',kanji:'待',kana:{原形:'ま',ます形:'ま',て形:'ま',ない形:'ま',た形:'ま'},
-    原形:'待つ',ます形:'待ちます',て形:'待って',ない形:'待たない',た形:'待った' },
-  { cls:'godan',end:'る',kanji:'作',kana:{原形:'つく',ます形:'つく',て形:'つく',ない形:'つく',た形:'つく'},
-    原形:'作る',ます形:'作ります',て形:'作って',ない形:'作らない',た形:'作った' },
-  { cls:'godan',end:'ぐ',kanji:'泳',kana:{原形:'およ',ます形:'およ',て形:'およ',ない形:'およ',た形:'およ'},
-    原形:'泳ぐ',ます形:'泳ぎます',て形:'泳いで',ない形:'泳がない',た形:'泳いだ' },
-  { cls:'godan',end:'ぬ',kanji:'死',kana:{原形:'し',ます形:'し',て形:'し',ない形:'し',た形:'し'},
-    原形:'死ぬ',ます形:'死にます',て形:'死んで',ない形:'死なない',た形:'死んだ' },
-  { cls:'godan',end:'ぶ',kanji:'飛',kana:{原形:'と',ます形:'と',て形:'と',ない形:'と',た形:'と'},
-    原形:'飛ぶ',ます形:'飛びます',て形:'飛んで',ない形:'飛ばない',た形:'飛んだ' },
-  { cls:'godan',end:'ぶ',kanji:'遊',kana:{原形:'あそ',ます形:'あそ',て形:'あそ',ない形:'あそ',た形:'あそ'},
-    原形:'遊ぶ',ます形:'遊びます',て形:'遊んで',ない形:'遊ばない',た形:'遊んだ' },
-  { cls:'godan',end:'く',kanji:'聞',kana:{原形:'き',ます形:'き',て形:'き',ない形:'き',た形:'き'},
-    原形:'聞く',ます形:'聞きます',て形:'聞いて',ない形:'聞かない',た形:'聞いた' },
-  { cls:'godan',end:'る',kanji:'帰',kana:{原形:'かえ',ます形:'かえ',て形:'かえ',ない形:'かえ',た形:'かえ'},
-    原形:'帰る',ます形:'帰ります',て形:'帰って',ない形:'帰らない',た形:'帰った' },
-  { cls:'godan',end:'る',kanji:'分',kana:{原形:'わ',ます形:'わ',て形:'わ',ない形:'わ',た形:'わ'},
-    原形:'分かる',ます形:'分かります',て形:'分かって',ない形:'分からない',た形:'分かった' },
-  { cls:'godan',end:'る',kanji:'送',kana:{原形:'おく',ます形:'おく',て形:'おく',ない形:'おく',た形:'おく'},
-    原形:'送る',ます形:'送ります',て形:'送って',ない形:'送らない',た形:'送った' },
-  { cls:'godan',end:'う',kanji:'歌',kana:{原形:'うた',ます形:'うた',て形:'うた',ない形:'うた',た形:'うた'},
-    原形:'歌う',ます形:'歌います',て形:'歌って',ない形:'歌わない',た形:'歌った' },
-  { cls:'godan',end:'く',kanji:'歩',kana:{原形:'ある',ます形:'ある',て形:'ある',ない形:'ある',た形:'ある'},
-    原形:'歩く',ます形:'歩きます',て形:'歩いて',ない形:'歩かない',た形:'歩いた' },
-  { cls:'godan',end:'す',kanji:'消',kana:{原形:'け',ます形:'け',て形:'け',ない形:'け',た形:'け'},
-    原形:'消す',ます形:'消します',て形:'消して',ない形:'消さない',た形:'消した' },
-  // ── 一段 ──
-  { cls:'ichidan',kanji:'食',kana:{原形:'た',ます形:'た',て形:'た',ない形:'た',た形:'た'},
-    原形:'食べる',ます形:'食べます',て形:'食べて',ない形:'食べない',た形:'食べた' },
-  { cls:'ichidan',kanji:'見',kana:{原形:'み',ます形:'み',て形:'み',ない形:'み',た形:'み'},
-    原形:'見る',ます形:'見ます',て形:'見て',ない形:'見ない',た形:'見た' },
-  { cls:'ichidan',kanji:'寝',kana:{原形:'ね',ます形:'ね',て形:'ね',ない形:'ね',た形:'ね'},
-    原形:'寝る',ます形:'寝ます',て形:'寝て',ない形:'寝ない',た形:'寝た' },
-  { cls:'ichidan',kanji:'起',kana:{原形:'お',ます形:'お',て形:'お',ない形:'お',た形:'お'},
-    原形:'起きる',ます形:'起きます',て形:'起きて',ない形:'起きない',た形:'起きた' },
-  { cls:'ichidan',kanji:'教',kana:{原形:'おし',ます形:'おし',て形:'おし',ない形:'おし',た形:'おし'},
-    原形:'教える',ます形:'教えます',て形:'教えて',ない形:'教えない',た形:'教えた' },
-  { cls:'ichidan',kanji:'開',kana:{原形:'あ',ます形:'あ',て形:'あ',ない形:'あ',た形:'あ'},
-    原形:'開ける',ます形:'開けます',て形:'開けて',ない形:'開けない',た形:'開けた' },
-  { cls:'ichidan',kanji:'閉',kana:{原形:'し',ます形:'し',て形:'し',ない形:'し',た形:'し'},
-    原形:'閉める',ます形:'閉めます',て形:'閉めて',ない形:'閉めない',た形:'閉めた' },
-  { cls:'ichidan',kanji:'着',kana:{原形:'き',ます形:'き',て形:'き',ない形:'き',た形:'き'},
-    原形:'着る',ます形:'着ます',て形:'着て',ない形:'着ない',た形:'着た' },
-  { cls:'ichidan',kanji:'出',kana:{原形:'で',ます形:'で',て形:'で',ない形:'で',た形:'で'},
-    原形:'出る',ます形:'出ます',て形:'出て',ない形:'出ない',た形:'出た' },
-  { cls:'ichidan',kanji:'並',kana:{原形:'なら',ます形:'なら',て形:'なら',ない形:'なら',た形:'なら'},
-    原形:'並べる',ます形:'並べます',て形:'並べて',ない形:'並べない',た形:'並べた' },
-  { cls:'ichidan',kanji:'考',kana:{原形:'かんが',ます形:'かんが',て形:'かんが',ない形:'かんが',た形:'かんが'},
-    原形:'考える',ます形:'考えます',て形:'考えて',ない形:'考えない',た形:'考えた' },
-  // ── 不规则 ──
-  { cls:'irregular',end:'する',kanji:'',kana:{},
-    原形:'する',ます形:'します',て形:'して',ない形:'しない',た形:'した' },
-  { cls:'irregular',end:'来る',kanji:'来',kana:{原形:'く',ます形:'き',て形:'き',ない形:'こ',た形:'き'},
-    原形:'来る',ます形:'来ます',て形:'来て',ない形:'来ない',た形:'来た' },
-  { cls:'irregular',end:'する',kanji:'勉強',kana:{原形:'べんきょう',ます形:'べんきょう',て形:'べんきょう',ない形:'べんきょう',た形:'べんきょう'},
-    原形:'勉強する',ます形:'勉強します',て形:'勉強して',ない形:'勉強しない',た形:'勉強した' },
-  { cls:'irregular',end:'する',kanji:'散歩',kana:{原形:'さんぽ',ます形:'さんぽ',て形:'さんぽ',ない形:'さんぽ',た形:'さんぽ'},
-    原形:'散歩する',ます形:'散歩します',て形:'散歩して',ない形:'散歩しない',た形:'散歩した' },
-  { cls:'irregular',end:'する',kanji:'電話',kana:{原形:'でんわ',ます形:'でんわ',て形:'でんわ',ない形:'でんわ',た形:'でんわ'},
-    原形:'電話する',ます形:'電話します',て形:'電話して',ない形:'電話しない',た形:'電話した' },
-];
+function applicable(v, form) {
+  const s = v.skip || '';
+  if (form === '可能形' && s.includes('P')) return false;
+  if (form === '受身形' && s.includes('V')) return false;
+  if ((form === '使役形' || form === '使役受身形') && s.includes('C')) return false;
+  if ((form === '命令形' || form === '禁止形') && s.includes('I')) return false;
+  if (form === '意向形' && s.includes('W')) return false;
+  if (form === 'たい形' && s.includes('T')) return false;
+  return true;
+}
 
-const FORMS = ['原形', 'ます形', 'て形', 'ない形', 'た形'];
-const ROUND = 10;
-const N_CHOICE = 7;
+// 返回 {kanji, kana, variants:[可接受答案...]}；不适用返回 null
+function conjugate(v, form) {
+  if (!applicable(v, form)) return null;
+  const st = stems(v);
+  const K = st.kanji, R = st.kana;
+  const make = (suffix, kanaSuffix, extra) => {
+    const kanji = K + suffix;
+    const kana = (kanaSuffix === undefined ? R + suffix : R + kanaSuffix);
+    const variants = [kanji, kana];
+    if (extra) for (const e of extra) variants.push(e[0], e[1]);
+    return {kanji, kana, variants: [...new Set(variants.filter(Boolean))]};
+  };
 
-// ===== 工具 =====
-const shuf = a => { const x = [...a]; for (let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]; } return x; };
-const pick = a => a[Math.floor(Math.random()*a.length)];
-const uniq = a => [...new Set(a)];
-
-// Godan 行映射：末尾假名 → 行
-const GODAN_ROWS = { 'く':'k','ぐ':'g','う':'w','つ':'t','る':'r','ぬ':'n','ぶ':'b','む':'m','す':'s' };
-
-// 各目标形态对应的全 godan 行词尾表 [{row, end}]
-const GODAN_ENDINGS = {
-  'て形': [
-    {row:'k',end:'いて'},{row:'g',end:'いで'},{row:'w',end:'って'},
-    {row:'t',end:'って'},{row:'r',end:'って'},{row:'n',end:'んで'},
-    {row:'b',end:'んで'},{row:'m',end:'んで'},{row:'s',end:'して'},
-  ],
-  'た形': [
-    {row:'k',end:'いた'},{row:'g',end:'いだ'},{row:'w',end:'った'},
-    {row:'t',end:'った'},{row:'r',end:'った'},{row:'n',end:'んだ'},
-    {row:'b',end:'んだ'},{row:'m',end:'んだ'},{row:'s',end:'した'},
-  ],
-  'ない形': [
-    {row:'k',end:'かない'},{row:'g',end:'がない'},{row:'w',end:'わない'},
-    {row:'t',end:'たない'},{row:'r',end:'らない'},{row:'n',end:'なない'},
-    {row:'b',end:'ばない'},{row:'m',end:'まない'},{row:'s',end:'さない'},
-  ],
-  'ます形': [
-    {row:'k',end:'きます'},{row:'g',end:'ぎます'},{row:'w',end:'います'},
-    {row:'t',end:'ちます'},{row:'r',end:'ります'},{row:'n',end:'にます'},
-    {row:'b',end:'びます'},{row:'m',end:'みます'},{row:'s',end:'します'},
-  ],
-};
-
-// 一段动词各形态的"一段式"词尾（去る直接加）
-const ICHIDAN_ENDS = { 'て形':'て', 'た形':'た', 'ない形':'ない', 'ます形':'ます' };
-
-// ===== 获取动词的展示词干 =====
-// 返回 { display, kana } — display 是显示用（含汉字），kana 是读音
-function getStemParts(v) {
-  const text = v.原形;
-  const k = v.kanji;
+  if (form === '辞书形') return {kanji: v.dict, kana: v.reading, variants: [v.dict, v.reading]};
+  if (form === '禁止形') {
+    if (v.dict === '来る') return {kanji:'来るな', kana:'くるな', variants:['来るな','くるな']};
+    return make(v.dict === 'する' ? 'するな' : (v.cls === 'irregular' ? 'するな' : v.dict.slice(K.length) + 'な'),
+                v.dict === 'する' ? 'するな' : (v.cls === 'irregular' ? 'するな' : v.reading.slice(R.length) + 'な'));
+  }
 
   if (v.cls === 'irregular') {
-    if (text === 'する') return { display:'', kana:'' };
-    if (text === '来る') return { display:'来', kana:'く' };
-    return { display:k, kana: v.kana.原形 || '' };
+    if (v.dict === '来る') {
+      const table = {
+        'ます形':['来ます','きます'], 'て形':['来て','きて'], 'ない形':['来ない','こない'],
+        'た形':['来た','きた'], '可能形':['来られる','こられる'], '受身形':['来られる','こられる'],
+        '使役形':['来させる','こさせる'], '使役受身形':['来させられる','こさせられる'],
+        '意向形':['来よう','こよう'], '命令形':['来い','こい'], 'ば形':['来れば','くれば'],
+        'たら形':['来たら','きたら'], 'たい形':['来たい','きたい'], 'すぎる形':['来すぎる','きすぎる']
+      };
+      const t = table[form]; if (!t) return null;
+      return {kanji:t[0], kana:t[1], variants:[t[0], t[1]]};
+    }
+    // する / 〜する
+    const table = {
+      'ます形':'します', 'て形':'して', 'ない形':'しない', 'た形':'した',
+      '可能形':'できる', '受身形':'される', '使役形':'させる', '使役受身形':'させられる',
+      '意向形':'しよう', '命令形':'しろ', 'ば形':'すれば', 'たら形':'したら',
+      'たい形':'したい', 'すぎる形':'しすぎる'
+    };
+    const suf = table[form]; if (!suf) return null;
+    const extra = form === '命令形' ? [[K + 'せよ', R + 'せよ']] : null;
+    return make(suf, suf, extra);
   }
 
-  // godan 或 ichidan：末尾假名即词尾
-  const ending = (v.cls === 'ichidan') ? 'る' : text.slice(-1);
-  const kIdx  = text.indexOf(k);
-  const after = text.slice(kIdx + k.length);
-  // 词尾前的送假名
-  const okuri = after.slice(0, after.length - ending.length);
+  if (v.cls === 'ichidan') {
+    const table = {
+      'ます形':'ます', 'て形':'て', 'ない形':'ない', 'た形':'た',
+      '可能形':'られる', '受身形':'られる', '使役形':'させる', '使役受身形':'させられる',
+      '意向形':'よう', '命令形':'ろ', 'ば形':'れば', 'たら形':'たら',
+      'たい形':'たい', 'すぎる形':'すぎる'
+    };
+    const suf = table[form]; if (!suf) return null;
+    let extra = null;
+    if (form === '可能形') extra = [[K + 'れる', R + 'れる']];
+    if (form === '命令形') extra = [[K + 'よ', R + 'よ']];
+    return make(suf, suf, extra);
+  }
 
-  return {
-    display: k + okuri,
-    kana: (v.kana.原形 || '') + okuri,
-  };
+  // godan
+  const end = v.dict.slice(-1);
+  const row = ROWS[end];
+  if (!row) return null;
+  if (v.dict === 'ある' && form === 'ない形') return {kanji:'ない', kana:'ない', variants:['ない']};
+  if ((form === 'て形' || form === 'た形' || form === 'たら形') && v.dict === '行く') {
+    const suf = form === 'て形' ? 'って' : (form === 'た形' ? 'った' : 'ったら');
+    return make(suf, suf);
+  }
+  switch (form) {
+    case 'ます形': return make(row.i + 'ます');
+    case 'ない形': return make(row.a + 'ない');
+    case 'て形': return make(TE_END[end]);
+    case 'た形': return make(TA_END[end]);
+    case 'たら形': return make(TA_END[end] + 'ら');
+    case '可能形': return make(row.e + 'る');
+    case '受身形': return make(row.a + 'れる');
+    case '使役形': return make(row.a + 'せる');
+    case '使役受身形': {
+      const short = (end === 'す') ? null : [K + row.a + 'される', R + row.a + 'される'];
+      return make(row.a + 'せられる', undefined, short ? [short] : null);
+    }
+    case '意向形': return make(row.o + 'う');
+    case '命令形': return make(row.e);
+    case 'ば形': return make(row.e + 'ば');
+    case 'たい形': return make(row.i + 'たい');
+    case 'すぎる形': return make(row.i + 'すぎる');
+    default: return null;
+  }
 }
 
-// ===== 获取错误选项 =====
-function getWrongOptions(verb, targetForm, count) {
-  const correct = verb[targetForm];
-  const stem = getStemParts(verb);
+function formText(v, form) {
+  const c = conjugate(v, form);
+  return c ? c.kanji : null;
+}
 
-  // ── 目标为原形 → 跨动词干扰 ──
-  if (targetForm === '原形') {
-    return shuf(
-      uniq(VERB_DB.filter(v => v !== verb).map(v => v.原形))
-    ).slice(0, count);
+// 注音展示：词干汉字 + rt 词干读音 + 后缀
+function verbRuby(v, form) {
+  const c = conjugate(v, form);
+  if (!c) return '';
+  if (v.cls === 'irregular' && v.dict === '来る') {
+    return `<ruby>来<rt>${c.kana.slice(0,1)}</rt></ruby>${c.kanji.slice(1)}`;
   }
+  const st = stems(v);
+  if (!st.kanji || !/[一-龯]/.test(st.kanji)) return c.kanji;
+  if (!c.kanji.startsWith(st.kanji)) return c.kanji;
+  return `<ruby>${st.kanji}<rt>${st.kana}</rt></ruby>${c.kanji.slice(st.kanji.length)}`;
+}
 
-  const pool = [];
-
-  // ── 不规则：手工构造易混选项 ──
-  if (verb.cls === 'irregular') {
-    const base = stem.display; // する→'' / 来る→'来' / 勉強→'勉強'
-    // 根据目标形态选干扰模式
-    const irrMap = {
-      'て形': [verb['た形'], base+'すって', base+'すいて', base+'しって'],
-      'た形': [verb['て形'], base+'すった', base+'すいた', base+'しった'],
-      'ない形': [verb['ます形'], base+'すらない', base+'すさない', base+'せない'],
-      'ます形': [verb['ない形'], base+'すります', base+'すちます', base+'しります'],
-    };
-    pool.push(...(irrMap[targetForm] || []));
-    // 不同形态干扰
-    const other = pick(FORMS.filter(f => f !== targetForm));
-    pool.push(verb[other]);
-    return uniq(pool).filter(o => o !== correct).slice(0, count);
+// ===== 错题统计（localStorage） =====
+const STATS_KEY = 'verbN3StatsV1';
+function loadStats() {
+  try { return JSON.parse(localStorage.getItem(STATS_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function saveStats(s) {
+  try { localStorage.setItem(STATS_KEY, JSON.stringify(s)); } catch (e) {}
+}
+function recordResult(v, form, ok) {
+  const s = loadStats();
+  const keys = [`v:${v.dict}`, `f:${form}`, `vf:${v.dict}|${form}`];
+  for (const k of keys) {
+    if (!s[k]) s[k] = {wrong:0, total:0};
+    s[k].total++;
+    if (!ok) s[k].wrong++;
   }
+  saveStats(s);
+}
+function weightOf(v, form, stats) {
+  let w = 1;
+  const a = stats[`vf:${v.dict}|${form}`];
+  const b = stats[`f:${form}`];
+  const c = stats[`v:${v.dict}`];
+  if (a) w += a.wrong * 2.5;
+  if (b) w += Math.min(b.wrong, 10) * 0.25;
+  if (c) w += Math.min(c.wrong, 10) * 0.35;
+  return w;
+}
 
-  // ── 五段：用错误行的词尾 ──
-  if (verb.cls === 'godan') {
-    const row = GODAN_ROWS[verb.end];
-    const table = GODAN_ENDINGS[targetForm];
-    if (table) {
-      // 收集所有与正确行不同的唯一词尾
-      const wrongEnds = uniq(
-        table.filter(e => e.row !== row).map(e => e.end)
-      );
-      for (const e of shuf(wrongEnds)) {
-        pool.push(stem.display + e);
-        if (pool.length >= 2) break;
-      }
+// ===== 工具 =====
+const shuf = a => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const uniq = a => [...new Set(a)];
+function weightedPick(items, weights) {
+  let total = 0;
+  for (const w of weights) total += w;
+  let r = Math.random() * total;
+  for (let i = 0; i < items.length; i++) { r -= weights[i]; if (r <= 0) return items[i]; }
+  return items[items.length - 1];
+}
+
+// ===== 错误选项 =====
+function mistakenClassForm(v, form) {
+  // 把一类当二类 / 把二类当一类（る行）生成的典型错误
+  const st = stems(v);
+  const ichi = {'ます形':'ます','て形':'て','ない形':'ない','た形':'た','可能形':'られる','受身形':'られる',
+    '使役形':'させる','使役受身形':'させられる','意向形':'よう','命令形':'ろ','ば形':'れば','たら形':'たら',
+    'たい形':'たい','すぎる形':'すぎる'};
+  if (v.cls === 'godan' && ichi[form]) return st.kanji + ichi[form];
+  if (v.cls === 'ichidan') {
+    const r = ROWS['る'];
+    const godan = {'ます形':r.i+'ます','ない形':r.a+'ない','て形':TE_END['る'],'た形':TA_END['る'],
+      'たら形':TA_END['る']+'ら','可能形':r.e+'る','受身形':r.a+'れる','使役形':r.a+'せる',
+      '使役受身形':r.a+'せられる','意向形':r.o+'う','命令形':r.e,'ば形':r.e+'ば',
+      'たい形':r.i+'たい','すぎる形':r.i+'すぎる'};
+    if (godan[form]) return st.kanji + godan[form];
+  }
+  if (v.cls === 'irregular' && v.dict !== '来る') {
+    const st2 = stems(v);
+    const wrong = {'て形':'すって','た形':'すった','ない形':'すらない','ます形':'すります',
+      '可能形':'すれる','受身形':'すられる','使役形':'すらせる','意向形':'すろう','ば形':'すれは','たら形':'すったら'};
+    if (wrong[form]) return st2.kanji + wrong[form];
+  }
+  return null;
+}
+
+function getWrongOptions(verb, targetForm, count, pool) {
+  const correct = formText(verb, targetForm);
+  const cand = [];
+  // 同词其他变形（相近优先）
+  const nearby = {
+    'て形':['た形','たら形'], 'た形':['て形','たら形'], 'たら形':['た形','て形'],
+    'ない形':['ます形'], 'ます形':['ない形','たい形'],
+    '可能形':['受身形','使役形'], '受身形':['可能形','使役受身形'],
+    '使役形':['受身形','使役受身形'], '使役受身形':['使役形','受身形'],
+    '意向形':['命令形','ば形'], '命令形':['禁止形','意向形','ば形'],
+    '禁止形':['命令形','辞书形'], 'ば形':['命令形','可能形','たら形'],
+    'たい形':['すぎる形','ます形'], 'すぎる形':['たい形','ます形'], '辞书形':['禁止形','命令形']
+  };
+  for (const f of (nearby[targetForm] || [])) {
+    const t = formText(verb, f); if (t) cand.push(t);
+  }
+  for (const f of shuf(ALL_FORMS)) {
+    if (f === targetForm) continue;
+    const t = formText(verb, f); if (t) cand.push(t);
+  }
+  // 类别误判
+  const mc = mistakenClassForm(verb, targetForm);
+  if (mc) cand.push(mc);
+  // ない / なかった混淆
+  const nai = formText(verb, 'ない形');
+  if (nai && targetForm !== 'ない形') cand.push(nai.replace(/ない$/, 'なかった'));
+  if (targetForm === 'ない形' && nai) cand.push(nai.replace(/ない$/, 'なかった'));
+  // 错误音便：て/た形换其他行词尾
+  if ((targetForm === 'て形' || targetForm === 'た形' || targetForm === 'たら形') && verb.cls === 'godan') {
+    const st = stems(verb);
+    const table = targetForm === 'て形' ? TE_END : TA_END;
+    for (const e of shuf(Object.values(table))) {
+      cand.push(st.kanji + e + (targetForm === 'たら形' ? 'ら' : ''));
     }
-    // る-五段特殊：额外加"一段式错误"（去る直接加，极容易混淆）
-    if (verb.end === 'る' && ICHIDAN_ENDS[targetForm]) {
-      pool.push(stem.display + ICHIDAN_ENDS[targetForm]);
-    }
   }
-
-  // ── 一段：所有五段词尾都是错的 ──
-  if (verb.cls === 'ichidan') {
-    const table = GODAN_ENDINGS[targetForm];
-    if (table) {
-      const allEnds = uniq(table.map(e => e.end));
-      for (const e of shuf(allEnds)) {
-        pool.push(stem.display + e);
-        if (pool.length >= 2) break;
-      }
-    }
-  }
-
-  // ── 通用干扰：同一动词的不同形态 ──
-  const otherForms = FORMS.filter(f => f !== targetForm);
-  // 优先选相近形态（た形↔て形，ない形↔ます形）
-  const nearby = { 'て形':'た形', 'た形':'て形', 'ない形':'ます形', 'ます形':'ない形' };
-  if (nearby[targetForm] && otherForms.includes(nearby[targetForm])) {
-    pool.push(verb[nearby[targetForm]]);
-  } else {
-    pool.push(verb[pick(otherForms)]);
-  }
-
-  // ── 去重，排除正确答案 ──
-  let result = uniq(pool).filter(o => o !== correct);
-
-  // 不够 → 跨动词补
-  for (const v of shuf(VERB_DB)) {
-    if (result.length >= count) break;
+  let result = uniq(cand).filter(o => o && o !== correct);
+  // 不够则跨动词补同目标变形
+  for (const v of shuf(pool || VERB_DB)) {
+    if (result.length >= 8) break;
     if (v === verb) continue;
-    const alt = v[targetForm];
-    if (alt !== correct && !result.includes(alt)) result.push(alt);
+    const alt = formText(v, targetForm);
+    if (alt && alt !== correct && !result.includes(alt)) result.push(alt);
   }
-
   return shuf(result).slice(0, count);
 }
 
-// ===== 生成题目集 =====
-function genQ() {
-  const v = pick(VERB_DB);
-  const src = pick(FORMS);
-  const dst = pick(FORMS.filter(f => f !== src));
-  return { verb: v, from: src, to: dst };
-}
-
-function genSet(total, nChoice) {
+// ===== 出题 =====
+function genSet(total, opts) {
+  const pool = VERB_DB.filter(v => opts.level === 'ALL' || v.level === opts.level);
+  const forms = opts.forms === 'basic' ? BASIC_FORMS : (opts.forms === 'advanced' ? ADVANCED_FORMS : ALL_FORMS);
+  const stats = loadStats();
   const qs = [];
   const seen = new Set();
-  for (let t = 0; qs.length < total && t < 300; t++) {
-    const q = genQ();
-    const k = `${q.verb.原形}|${q.from}|${q.to}`;
-    if (!seen.has(k)) { seen.add(k); qs.push(q); }
+  for (let t = 0; qs.length < total && t < 3000; t++) {
+    const v = weightedPick(pool, pool.map(x => weightOf(x, pick(forms), stats)));
+    const usable = forms.filter(f => applicable(v, f));
+    if (!usable.length) continue;
+    const dst = weightedPick(usable, usable.map(f => weightOf(v, f, stats)));
+    const srcPool = usable.filter(f => f !== dst);
+    if (!srcPool.length) continue;
+    const src = pick(srcPool);
+    const key = `${v.dict}|${src}|${dst}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    let type = opts.mode;
+    if (type === 'mixed') type = Math.random() < 0.5 ? 'choice' : 'input';
+    qs.push({verb: v, from: src, to: dst, type});
   }
-  while (qs.length < total) qs.push(genQ());
-
-  // 前 nChoice 道是选择题，剩下是输入题
-  qs.forEach((q, i) => { q.type = i < nChoice ? 'choice' : 'input'; });
-  return shuf(qs);
+  return qs;
 }
 
-// ===== 状态 =====
+// ===== DOM =====
+const E = id => document.getElementById(id);
+const elStart = E('screenStart'), elGame = E('screenGame'), elFinish = E('screenFinish');
+const elTaskBig = E('taskBig'), elVerbHuge = E('verbHuge'), elVerbMeta = E('verbMeta');
+const elChoices = E('choices'), elInputArea = E('inputArea'), elInput = E('answerInput');
+const elSubmit = E('btnSubmit'), elNext = E('btnNext'), elFB = E('feedback');
+const elDots = E('dots'), elRnd = E('roundLabel'), elScore = E('scoreLabel'), elModal = E('modalHelp');
+
+const settings = {mode:'mixed', level:'ALL', forms:'all'};
+function bindSeg(id, key) {
+  const box = E(id);
+  box.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      box.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      settings[key] = btn.dataset.v;
+    };
+  });
+}
+bindSeg('segMode', 'mode');
+bindSeg('segLevel', 'level');
+bindSeg('segForms', 'forms');
+
+function refreshStatsNote() {
+  const s = loadStats();
+  let wrong = 0, total = 0;
+  for (const k of Object.keys(s)) {
+    if (k.startsWith('vf:')) { wrong += s[k].wrong; total += s[k].total; }
+  }
+  E('statsNote').innerHTML = total
+    ? `本机已记录 ${total} 次作答、${wrong} 次错误，出题会偏向薄弱项。 <button onclick="resetStats()">清空统计</button>`
+    : '错题统计只保存在本机浏览器，出题会逐渐偏向你的薄弱项。';
+}
+function resetStats() {
+  try { localStorage.removeItem(STATS_KEY); } catch (e) {}
+  refreshStatsNote();
+}
+
 let st = {};
 function newState() {
-  return {
-    questions: [],
-    dotStatus: [],
-    idx: 0,
-    roundLen: 0,
-    score: 0,
-    combo: 0,
-    firstOk: 0,
-    retries: 0,
-    review: false,
-    wrongs: [],
-    answered: false,
-  };
+  return {questions:[], dotStatus:[], idx:0, roundLen:0, score:0, combo:0,
+          firstOk:0, retries:0, review:false, wrongs:[], wrongLog:[], answered:false};
 }
 
-// ===== DOM 引用 =====
-const E = id => document.getElementById(id);
-const elStart    = E('screenStart');
-const elGame     = E('screenGame');
-const elFinish   = E('screenFinish');
-const elTaskBig  = E('taskBig');
-const elVerbHuge = E('verbHuge');
-const elChoices  = E('choices');
-const elInputArea= E('inputArea');
-const elInput    = E('answerInput');
-const elSubmit   = E('btnSubmit');
-const elNext     = E('btnNext');
-const elFB       = E('feedback');
-const elDots     = E('dots');
-const elRnd      = E('roundLabel');
-const elScore    = E('scoreLabel');
-const elModal    = E('modalHelp');
-
-// ===== 进度点 =====
 function renderDots() {
   elDots.innerHTML = '';
   for (let i = 0; i < st.roundLen; i++) {
     const d = document.createElement('span');
     d.className = 'dot';
-    if (st.dotStatus[i] === 'ok')   { d.classList.add('ok'); d.textContent = '✓'; }
+    if (st.dotStatus[i] === 'ok') { d.classList.add('ok'); d.textContent = '✓'; }
     if (st.dotStatus[i] === 'fail') { d.classList.add('fail'); d.textContent = '✗'; }
-    if (i === st.idx)               { d.classList.add('now'); }
+    if (i === st.idx) d.classList.add('now');
     elDots.appendChild(d);
   }
 }
 
-// ===== 渲染题目 =====
 function renderQ() {
   if (st.idx >= st.roundLen) { finishRound(); return; }
-
   st.answered = false;
   const q = st.questions[st.idx];
-
-  // 题目行：原形 → て形
   elTaskBig.innerHTML = `${q.from} <span class="arrow">→</span> ${q.to}`;
-
-  // 变换前动词（最大，带注音）
   elVerbHuge.innerHTML = verbRuby(q.verb, q.from);
-
-  // 状态
-  elRnd.textContent = st.review
-    ? `错题复习 ${st.idx+1}/${st.roundLen}`
-    : `${st.idx+1}/${st.roundLen}`;
+  const clsName = {godan:'一类动词', ichidan:'二类动词', irregular:'三类动词'}[q.verb.cls];
+  elVerbMeta.textContent = `${q.verb.level} · ${clsName} · ${q.verb.meaning}`;
+  elRnd.textContent = st.review ? `错题复习 ${st.idx + 1}/${st.roundLen}` : `${st.idx + 1}/${st.roundLen}`;
   elScore.textContent = `${st.score} 分`;
-
   renderDots();
   elFB.textContent = '';
   elFB.className = 'fb';
   elNext.classList.add('hidden');
 
   if (q.type === 'choice') {
-    // ── 选择题 ──
     elChoices.classList.remove('hidden');
     elInputArea.classList.add('hidden');
-
-    const correct = q.verb[q.to];
-    const wrongs = getWrongOptions(q.verb, q.to, 3);
-    q.choices = shuf([correct, ...wrongs]);
-
+    const correct = formText(q.verb, q.to);
+    const pool = VERB_DB.filter(v => settings.level === 'ALL' || v.level === settings.level);
+    q.choices = shuf([correct, ...getWrongOptions(q.verb, q.to, 3, pool)]);
     elChoices.innerHTML = '';
     q.choices.forEach((text, i) => {
       const btn = document.createElement('button');
@@ -623,7 +636,6 @@ function renderQ() {
       elChoices.appendChild(btn);
     });
   } else {
-    // ── 输入题 ──
     elChoices.classList.add('hidden');
     elInputArea.classList.remove('hidden');
     elInput.value = '';
@@ -633,100 +645,78 @@ function renderQ() {
   }
 }
 
-// ===== 选择题：点击选项 =====
-function selectChoice(idx) {
-  if (st.answered) return;
-  st.answered = true;
-
-  const q = st.questions[st.idx];
-  const correct = q.verb[q.to];
-  const chosen = q.choices[idx];
-  const btns = elChoices.querySelectorAll('.choice-btn');
-
-  btns.forEach(b => b.disabled = true);
-
-  if (chosen === correct) {
+function settle(q, ok, yourAnswer) {
+  recordResult(q.verb, q.to, ok);
+  if (ok) {
     st.score += 10 + st.combo * 2;
     st.combo++;
     if (!st.review) st.firstOk++;
     st.dotStatus[st.idx] = 'ok';
-    btns[idx].classList.add('correct');
     elFB.textContent = '正确 ✓';
     elFB.className = 'fb ok';
   } else {
     st.combo = 0;
     st.dotStatus[st.idx] = 'fail';
     st.wrongs.push(q);
-    btns[idx].classList.add('wrong');
-
-    // 高亮正确答案
-    const correctIdx = q.choices.indexOf(correct);
-    if (correctIdx >= 0 && correctIdx !== idx) {
-      btns[correctIdx].classList.add('reveal');
+    if (!st.review) {
+      st.wrongLog.push({verb:q.verb, from:q.from, to:q.to, your:yourAnswer, right:formText(q.verb, q.to)});
     }
-
-    elFB.innerHTML = `错误，答案是 ${verbRuby(q.verb, q.to)}`;
+    elFB.innerHTML = `错误，答案是 ${verbRuby(q.verb, q.to)}（${conjugate(q.verb, q.to).kana}）`;
     elFB.className = 'fb err';
   }
-
   elScore.textContent = `${st.score} 分`;
   renderDots();
   elNext.classList.remove('hidden');
   elNext.focus();
 }
 
-// ===== 输入题：检查答案 =====
+function selectChoice(idx) {
+  if (st.answered) return;
+  st.answered = true;
+  const q = st.questions[st.idx];
+  const correct = formText(q.verb, q.to);
+  const chosen = q.choices[idx];
+  const btns = elChoices.querySelectorAll('.choice-btn');
+  btns.forEach(b => b.disabled = true);
+  if (chosen === correct) {
+    btns[idx].classList.add('correct');
+  } else {
+    btns[idx].classList.add('wrong');
+    const ci = q.choices.indexOf(correct);
+    if (ci >= 0 && ci !== idx) btns[ci].classList.add('reveal');
+  }
+  settle(q, chosen === correct, chosen);
+}
+
+function normalizeAns(s) {
+  return s.replace(/[\s　]/g, '').trim();
+}
 function checkAnswer() {
   if (st.answered) return;
-
   const q = st.questions[st.idx];
-  const ans = elInput.value.trim();
-  const correct = q.verb[q.to];
-
+  const ans = normalizeAns(elInput.value);
   if (!ans) {
     elInput.classList.add('shake');
     setTimeout(() => elInput.classList.remove('shake'), 400);
     return;
   }
-
   st.answered = true;
-
-  if (ans === correct) {
-    st.score += 10 + st.combo * 2;
-    st.combo++;
-    if (!st.review) st.firstOk++;
-    st.dotStatus[st.idx] = 'ok';
-    elFB.textContent = '正确 ✓';
-    elFB.className = 'fb ok';
-    elInput.classList.add('glow');
-  } else {
-    st.combo = 0;
-    st.dotStatus[st.idx] = 'fail';
-    st.wrongs.push(q);
-    elFB.innerHTML = `错误，答案是 ${verbRuby(q.verb, q.to)}`;
-    elFB.className = 'fb err';
-    elInput.classList.add('shake');
-    setTimeout(() => elInput.classList.remove('shake'), 400);
-  }
-
-  elScore.textContent = `${st.score} 分`;
-  renderDots();
+  const variants = conjugate(q.verb, q.to).variants.map(normalizeAns);
+  const ok = variants.includes(ans);
+  elInput.classList.add(ok ? 'glow' : 'shake');
+  if (!ok) setTimeout(() => elInput.classList.remove('shake'), 400);
   elSubmit.classList.add('hidden');
-  elNext.classList.remove('hidden');
-  elNext.focus();
+  settle(q, ok, elInput.value.trim());
 }
 
-// ===== 下一题 =====
 function nextQuestion() {
   st.idx++;
   if (st.idx >= st.roundLen) { finishRound(); return; }
   renderQ();
 }
 
-// ===== 轮次结束 → 错题复习 =====
 function finishRound() {
   if (st.wrongs.length === 0) { endGame(); return; }
-
   st.review = true;
   st.retries++;
   st.questions = shuf([...st.wrongs]);
@@ -735,88 +725,73 @@ function finishRound() {
   st.roundLen = st.questions.length;
   st.dotStatus = new Array(st.roundLen).fill(null);
   st.combo = 0;
-
   renderQ();
 }
 
-// ===== 结束 =====
 function endGame() {
   elGame.classList.add('hidden');
   elFinish.classList.remove('hidden');
   E('resultScore').textContent = st.score;
   E('resultFirstTry').textContent = st.firstOk;
   E('resultRetry').textContent = st.retries;
+  const box = E('wrongBox');
+  if (st.wrongLog.length) {
+    box.innerHTML = '<div class="wrong-title">本轮错题</div><ul class="wrong-list">' +
+      st.wrongLog.map(w =>
+        `<li>${w.verb.dict}（${w.verb.reading}，${w.verb.meaning}）${w.from} → ${w.to}：你答 <span class="your">${w.your}</span>，正确答案 <span class="right">${w.right}</span></li>`
+      ).join('') + '</ul>';
+  } else {
+    box.innerHTML = '<div class="wrong-title">本轮全对 🎉</div>';
+  }
+  refreshStatsNote();
 }
 
-// ===== 开始新游戏 =====
 function startGame() {
   st = newState();
-  st.questions = genSet(ROUND, N_CHOICE);
+  st.questions = genSet(ROUND, settings);
   st.roundLen = st.questions.length;
   st.dotStatus = new Array(st.roundLen).fill(null);
-  st.idx = 0;
-  st.firstOk = 0;
-  st.retries = 0;
-  st.review = false;
-  st.wrongs = [];
-
   elScore.textContent = '0 分';
   elStart.classList.add('hidden');
   elFinish.classList.add('hidden');
   elGame.classList.remove('hidden');
-
   renderQ();
 }
-
-// ===== 帮助弹窗 =====
+function backToStart() {
+  elFinish.classList.add('hidden');
+  elGame.classList.add('hidden');
+  elStart.classList.remove('hidden');
+  refreshStatsNote();
+}
 function openHelp() {
   elModal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 }
 function closeHelp(e) {
-  if (e && e.target !== elModal) return; // 只响应点击遮罩
+  if (e && e.target !== elModal) return;
   elModal.classList.add('hidden');
   document.body.style.overflow = '';
 }
-
-// ===== 键盘快捷键 =====
 document.addEventListener('keydown', e => {
-  // 帮助弹窗：Esc 关闭
   if (!elModal.classList.contains('hidden')) {
     if (e.key === 'Escape') { e.preventDefault(); closeHelp(); }
     return;
   }
   if (elGame.classList.contains('hidden')) return;
   if (e.isComposing) return;
-
   const q = st.questions && st.questions[st.idx];
-
   if (e.key === 'Enter' && !st.answered) {
-    // 输入题：回车提交
     if (q && q.type === 'input' && !elSubmit.classList.contains('hidden')) {
-      e.preventDefault();
-      checkAnswer();
+      e.preventDefault(); checkAnswer();
     }
   } else if (e.key === 'Enter' && st.answered) {
-    // ★ 答完后回车 → 下一题（else if 防双击跳过反馈）
-    if (!elNext.classList.contains('hidden')) {
-      e.preventDefault();
-      nextQuestion();
-    }
+    if (!elNext.classList.contains('hidden')) { e.preventDefault(); nextQuestion(); }
   }
-
-  // 选择题：数字键 1-4 快捷选择
   if (q && q.type === 'choice' && !st.answered && ['1','2','3','4'].includes(e.key)) {
-    e.preventDefault();
-    selectChoice(parseInt(e.key) - 1);
+    e.preventDefault(); selectChoice(parseInt(e.key) - 1);
   }
 });
-
-// ===== 初始化 =====
-elStart.classList.remove('hidden');
-elGame.classList.add('hidden');
-elFinish.classList.add('hidden');
-elModal.classList.add('hidden');
+refreshStatsNote();
 </script>
 </body>
 </html>
